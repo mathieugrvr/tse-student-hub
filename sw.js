@@ -1,5 +1,5 @@
 /* Campus service worker — public shell only. Personal data stays in browser storage. */
-const CACHE = "campus-shell-v1";
+const CACHE = "campus-shell-v2";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
