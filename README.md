@@ -13,6 +13,7 @@ Campus est un projet indépendant et open source qui réunit progressivement l'o
 - Emploi du temps hebdomadaire
 - Calcul et suivi des notes
 - Export et import des données locales
+- Application installable (PWA) et premier mode hors ligne pour l'interface
 
 ## Architecture en cours
 - Frontend : HTML, CSS et JavaScript
@@ -20,13 +21,13 @@ Campus est un projet indépendant et open source qui réunit progressivement l'o
 - Authentification et base de données prévues : Supabase
 - Base de données : PostgreSQL avec Row Level Security (RLS)
 
-Le schéma de base de données et les instructions de configuration sont disponibles dans [supabase/schema.sql](supabase/schema.sql) et [SUPABASE_SETUP.md](SUPABASE_SETUP.md).
+Le schéma de base de données et les instructions de configuration sont disponibles dans [supabase/schema.sql](supabase/schema.sql) et [SUPABASE_SETUP.md](SUPABASE_SETUP.md). La feuille de route est dans [ROADMAP.md](ROADMAP.md) ; les règles de contribution sont dans [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Lancer en local
 Ouvre `index.html` dans un navigateur moderne.
 
 ## Sécurité et confidentialité
-La version actuelle stocke les données dans le navigateur utilisé. Elle ne propose pas encore de comptes ni de synchronisation cloud. N'y saisis pas de données sensibles. La future version connectée appliquera des politiques RLS afin d'isoler les données de chaque compte.
+La version actuelle stocke les données dans le navigateur utilisé. Elle ne propose pas encore de comptes ni de synchronisation cloud. Le mode hors ligne met en cache uniquement les ressources publiques de l'interface, pas les données personnelles. N'y saisis pas de données sensibles. La future version connectée appliquera des politiques RLS afin d'isoler les données de chaque compte.
 
 ## Contribuer
 Les retours, idées et signalements de bugs sont les bienvenus via les GitHub Issues. Merci de ne pas publier d'informations personnelles ou de données d'étudiants dans les issues.
