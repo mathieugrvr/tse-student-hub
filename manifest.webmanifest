@@ -1,0 +1,19 @@
+{
+  "name": "Campus — Espace étudiant",
+  "short_name": "Campus",
+  "description": "Organise tes cours, tes tâches, ton planning et tes notes.",
+  "lang": "fr-FR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e1119",
+  "theme_color": "#10131c",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
