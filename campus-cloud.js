@@ -201,6 +201,7 @@
       }
       return;
     }
+    localStorage.removeItem("campus_demo");
     tasks = []; events = []; courses = []; grades = [];
     persistLocal();
     if (typeof render === "function") render();
