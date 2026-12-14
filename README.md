@@ -19,7 +19,7 @@ Campus est un projet indépendant et open source qui réunit progressivement l'o
 ## Architecture en cours
 - Frontend : HTML, CSS et JavaScript
 - Hébergement du site : GitHub Pages
-- Authentification par e-mail et synchronisation cloud en cours d’intégration : Supabase
+- Authentification par e-mail et synchronisation cloud : Supabase (expérimentales)
 - Base de données : PostgreSQL avec Row Level Security (RLS)
 
 Le schéma de base de données et les instructions de configuration sont disponibles dans [supabase/schema.sql](supabase/schema.sql) et [SUPABASE_SETUP.md](SUPABASE_SETUP.md). La feuille de route est dans [ROADMAP.md](ROADMAP.md) ; les règles de contribution sont dans [CONTRIBUTING.md](CONTRIBUTING.md). Consulte aussi [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md) et [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
@@ -31,7 +31,7 @@ Sur le tableau de bord, clique sur **Voir une démo** pour charger un jeu de don
 Ouvre `index.html` dans un navigateur moderne, ou utilise GitHub Pages pour la version publiée.
 
 ## Sécurité et confidentialité
-Le client Supabase, l’inscription/connexion par e-mail et la synchronisation des cours, tâches, séances et notes sont désormais intégrés au code. Cette intégration vient d’être ajoutée et n’a pas encore fait l’objet d’un audit ni d’une validation complète en production : considère-la comme expérimentale. Le schéma active RLS pour isoler les lignes de chaque compte. Le mode hors ligne ne met en cache que l’interface publique. Évite d’y saisir des informations sensibles tant que les tests de sécurité et de restauration ne sont pas terminés.
+Le client Supabase, l’inscription/connexion par e-mail et la synchronisation atomique des cours, tâches, séances et notes sont intégrés au code. Les données sont protégées par RLS et la fonction de synchronisation exige un compte authentifié. Cette intégration reste expérimentale : l'isolation entre plusieurs comptes et le parcours complet de confirmation e-mail doivent encore être testés dans un navigateur. Le schéma active RLS pour isoler les lignes de chaque compte. Le mode hors ligne ne met en cache que l’interface publique. Évite d’y saisir des informations sensibles tant que les tests de sécurité et de restauration ne sont pas terminés.
 
 ## Contribuer
 Les retours, idées et signalements de bugs sont les bienvenus via les GitHub Issues. Merci de ne pas publier d'informations personnelles ou de données d'étudiants dans les issues.
