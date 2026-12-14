@@ -259,6 +259,13 @@
       return;
     }
 
+    if (lastSessionUserId && lastSessionUserId !== currentUser.id) {
+      clearTimeout(timer);
+      tasks = []; events = []; courses = []; grades = [];
+      ["campus_tasks","campus_events","campus_courses","campus_grades","campus_demo"].forEach(k => localStorage.removeItem(k));
+      if (typeof render === "function") render();
+      loaded = false;
+    }
     if (event === "TOKEN_REFRESHED" && loaded && lastSessionUserId === currentUser.id) return;
     if (loaded && lastSessionUserId === currentUser.id) return;
     lastSessionUserId = currentUser.id;
