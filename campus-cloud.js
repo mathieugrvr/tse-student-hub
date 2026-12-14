@@ -124,7 +124,7 @@
     const password = document.getElementById("account-password").value;
     message("Connexion en cours…");
     const { error } = await client.auth.signInWithPassword({email,password});
-    message(error ? error.message : "Connexion réussie. Chargement de tes données…");
+    message(error ? ("Erreur de connexion : " + error.message) : "Connexion réussie. Chargement de tes données…");
   }
   async function signUp() {
     const email = document.getElementById("account-email").value.trim();
@@ -168,7 +168,7 @@
       } catch (error) {
         console.error("Campus initial cloud load:", error);
         status("Erreur de chargement", "#ff9ec5");
-        message("Impossible de charger tes données. Vérifie la configuration Supabase et les tables.");
+        message("Erreur Supabase : " + (error?.message || String(error)) + (error?.code ? " (code " + error.code + ")" : "") + ". Vérifie que le SQL de supabase/schema.sql a bien été exécuté dans le bon projet.");
       }
     }, 0);
   });
