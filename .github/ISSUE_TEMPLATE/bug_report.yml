@@ -1,0 +1,36 @@
+name: Signaler un bug
+description: Décrire un problème reproductible dans Campus
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Merci de contribuer à améliorer Campus. Ne partage aucune donnée personnelle, note réelle, capture contenant des informations privées ou clé secrète."
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportement attendu
+      description: Que voulais-tu faire ?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Comportement observé
+      description: Que s'est-il passé ?
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Navigateur et appareil
+      placeholder: "Ex. Chrome sur Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Étapes pour reproduire
+      description: Décris les étapes minimales pour reproduire le problème.
+    validations:
+      required: true
