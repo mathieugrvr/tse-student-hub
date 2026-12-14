@@ -1,0 +1,26 @@
+name: Proposer une fonctionnalité
+description: Partager une idée pour améliorer Campus
+title: "[Idée] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Quel besoin souhaites-tu résoudre ?
+      description: Décris le problème rencontré dans ton organisation étudiante.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Quelle solution imagines-tu ?
+      description: Explique la fonctionnalité souhaitée.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives envisagées
+      description: As-tu déjà essayé une autre méthode ?
+    validations:
+      required: false
