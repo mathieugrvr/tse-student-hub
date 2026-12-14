@@ -22,7 +22,7 @@ Campus est un projet indépendant et open source qui réunit progressivement l'o
 - Authentification et base de données prévues : Supabase
 - Base de données : PostgreSQL avec Row Level Security (RLS)
 
-Le schéma de base de données et les instructions de configuration sont disponibles dans [supabase/schema.sql](supabase/schema.sql) et [SUPABASE_SETUP.md](SUPABASE_SETUP.md). La feuille de route est dans [ROADMAP.md](ROADMAP.md) ; les règles de contribution sont dans [CONTRIBUTING.md](CONTRIBUTING.md).
+Le schéma de base de données et les instructions de configuration sont disponibles dans [supabase/schema.sql](supabase/schema.sql) et [SUPABASE_SETUP.md](SUPABASE_SETUP.md). La feuille de route est dans [ROADMAP.md](ROADMAP.md) ; les règles de contribution sont dans [CONTRIBUTING.md](CONTRIBUTING.md). Consulte aussi [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md) et [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Essayer la démonstration
 Sur le tableau de bord, clique sur **Voir une démo** pour charger un jeu de données entièrement fictif. La bannière « Mode démonstration » reste visible tant que ces données sont actives. Quitte la démo pour effacer ce jeu de données. N'utilise pas ces exemples comme des témoignages ou des statistiques d'utilisation réelles.
