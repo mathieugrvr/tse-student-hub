@@ -172,20 +172,38 @@
       console.error("Campus cloud sync:", error);
       status("Échec de synchronisation", "#ff9ec5");
       message("La sauvegarde cloud a échoué : " + detail(error) + ". Tes données restent dans ce navigateur.");
+      throw error;
     } finally {
       saving = false;
       if (pending) {
         pending = false;
-        pushCloud();
+        pushCloud().catch(() => {});
       }
     }
   }
 
   window.campusCloudSave = () => {
-    if (!currentUser || !loaded) return;
+    if (!currentUser || !loaded || localStorage.getItem("campus_demo") === "1") return;
     clearTimeout(timer);
-    timer = setTimeout(pushCloud, 700);
+    timer = setTimeout(() => pushCloud().catch(() => {}), 700);
     status("Sauvegarde…");
+  };
+
+  window.campusCloudExitDemo = async () => {
+    if (currentUser) {
+      loaded = false;
+      try {
+        await loadCloud();
+      } catch (error) {
+        loaded = false;
+        status("Erreur de chargement", "#ff9ec5");
+        message("Impossible de restaurer les données du compte : " + detail(error));
+      }
+      return;
+    }
+    tasks = []; events = []; courses = []; grades = [];
+    persistLocal();
+    if (typeof render === "function") render();
   };
 
   async function signIn(event) {
