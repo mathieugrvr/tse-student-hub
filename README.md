@@ -19,7 +19,7 @@ Campus est un projet indépendant et open source qui réunit progressivement l'o
 ## Architecture en cours
 - Frontend : HTML, CSS et JavaScript
 - Hébergement du site : GitHub Pages
-- Authentification et base de données prévues : Supabase
+- Authentification par e-mail et synchronisation cloud en cours d’intégration : Supabase
 - Base de données : PostgreSQL avec Row Level Security (RLS)
 
 Le schéma de base de données et les instructions de configuration sont disponibles dans [supabase/schema.sql](supabase/schema.sql) et [SUPABASE_SETUP.md](SUPABASE_SETUP.md). La feuille de route est dans [ROADMAP.md](ROADMAP.md) ; les règles de contribution sont dans [CONTRIBUTING.md](CONTRIBUTING.md). Consulte aussi [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md) et [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
@@ -31,7 +31,7 @@ Sur le tableau de bord, clique sur **Voir une démo** pour charger un jeu de don
 Ouvre `index.html` dans un navigateur moderne, ou utilise GitHub Pages pour la version publiée.
 
 ## Sécurité et confidentialité
-La version actuelle stocke les données dans le navigateur utilisé. L'import de sauvegarde vérifie la structure et les valeurs avant de remplacer les données. Elle ne propose pas encore de comptes ni de synchronisation cloud. Le mode hors ligne met en cache uniquement les ressources publiques de l'interface, pas les données personnelles. N'y saisis pas de données sensibles. La future version connectée appliquera des politiques RLS afin d'isoler les données de chaque compte.
+Le client Supabase, l’inscription/connexion par e-mail et la synchronisation des cours, tâches, séances et notes sont désormais intégrés au code. Cette intégration vient d’être ajoutée et n’a pas encore fait l’objet d’un audit ni d’une validation complète en production : considère-la comme expérimentale. Le schéma active RLS pour isoler les lignes de chaque compte. Le mode hors ligne ne met en cache que l’interface publique. Évite d’y saisir des informations sensibles tant que les tests de sécurité et de restauration ne sont pas terminés.
 
 ## Contribuer
 Les retours, idées et signalements de bugs sont les bienvenus via les GitHub Issues. Merci de ne pas publier d'informations personnelles ou de données d'étudiants dans les issues.
