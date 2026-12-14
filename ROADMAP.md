@@ -12,6 +12,8 @@ Cette feuille de route décrit les prochaines étapes. Une fonctionnalité n'est
 - [x] Interface responsive
 - [x] Préparation du schéma PostgreSQL avec politiques RLS
 - [x] Première couche PWA et cache du shell public
+- [x] Jeu de démonstration fictif clairement identifié
+- [x] Validation des sauvegardes importées
 
 ## Prochaines étapes
 - [ ] Configurer Supabase Auth et les URL de redirection
