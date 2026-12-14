@@ -49,7 +49,8 @@
       rows("courses"), rows("tasks"), rows("schedule_sessions"), rows("grades")
     ]);
     const hasRemote = remoteCourses.length + remoteTasks.length + remoteEvents.length + remoteGrades.length > 0;
-    const hasLocal = courses.length + tasks.length + events.length + grades.length > 0;
+    const isDemoDataset = localStorage.getItem("campus_demo") === "1";
+    const hasLocal = !isDemoDataset && courses.length + tasks.length + events.length + grades.length > 0;
     if (!hasRemote && hasLocal) {
       loaded = true;
       status("Import de tes données locales…");
