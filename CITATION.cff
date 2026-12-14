@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use or reference Campus, please cite this project."
+type: software
+title: "Campus — Espace étudiant"
+authors:
+  - family-names: "Gravier"
+    given-names: "Mathieu"
+repository-code: "https://github.com/mathieugrvr/tse-student-hub"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-14
