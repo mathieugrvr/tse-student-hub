@@ -132,7 +132,7 @@
     const display_name = document.getElementById("account-name").value.trim() || "Étudiant";
     if (!email || password.length < 6) { message("Saisis un e-mail et un mot de passe d’au moins 6 caractères."); return; }
     message("Création du compte…");
-    const { error } = await client.auth.signUp({email,password,options:{data:{display_name}}});
+    const { error } = await client.auth.signUp({email,password,options:{data:{display_name},emailRedirectTo:"https://mathieugrvr.github.io/tse-student-hub/"}});
     message(error ? error.message : "Compte créé. Si la confirmation par e-mail est activée, ouvre le message reçu pour valider ton compte, puis connecte-toi.");
   }
   document.getElementById("account-open")?.addEventListener("click",showAccount);
