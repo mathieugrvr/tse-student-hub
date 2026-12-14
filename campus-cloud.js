@@ -138,29 +138,37 @@
   document.getElementById("account-close")?.addEventListener("click",hideAccount);
   document.getElementById("account-signup")?.addEventListener("click",signUp);
   document.getElementById("account-form")?.addEventListener("submit",signIn);
-  client.auth.onAuthStateChange(async (_event, session) => {
+  // Keep the Supabase auth callback synchronous: network work is deferred
+  // until after the auth client's internal lock has been released.
+  let lastSessionUserId = null;
+  let authRun = 0;
+  client.auth.onAuthStateChange((_event, session) => {
+    const run = ++authRun;
     currentUser = session?.user || null;
     setAccountUI(currentUser);
-    if (currentUser) {
+    if (!currentUser) {
       loaded = false;
-      try { await loadCloud(); }
-      catch (error) { console.error(error); status("Erreur de chargement", "#ff9ec5"); }
-      hideAccount();
-    } else {
-      loaded = false;
-      if (window.__campusHadUser) {
+      if (lastSessionUserId) {
         tasks = []; events = []; courses = []; grades = [];
         ["campus_tasks","campus_events","campus_courses","campus_grades","campus_demo"].forEach(k => localStorage.removeItem(k));
         if (typeof render === "function") render();
       }
-      window.__campusHadUser = false;
+      lastSessionUserId = null;
       status("Mode local");
+      return;
     }
-    if (currentUser) window.__campusHadUser = true;
-  });
-  client.auth.getSession().then(({data}) => {
-    currentUser = data.session?.user || null;
-    setAccountUI(currentUser);
-    if (currentUser) loadCloud().catch(error => { console.error(error); status("Erreur de chargement", "#ff9ec5"); });
+    lastSessionUserId = currentUser.id;
+    setTimeout(async () => {
+      if (run !== authRun || !currentUser || currentUser.id !== session.user.id) return;
+      loaded = false;
+      try {
+        await loadCloud();
+        if (run === authRun) hideAccount();
+      } catch (error) {
+        console.error("Campus initial cloud load:", error);
+        status("Erreur de chargement", "#ff9ec5");
+        message("Impossible de charger tes données. Vérifie la configuration Supabase et les tables.");
+      }
+    }, 0);
   });
 })();
