@@ -20,8 +20,19 @@ Dans **Project Settings → API** (ou **Connect** selon l'interface), récupère
 
 Ces deux valeurs sont destinées au navigateur. N'utilise jamais la clé `service_role` / secret dans le site, le dépôt ou un message.
 
-## 4. Ce qui sera branché ensuite
-Une fois le projet créé, l'application pourra utiliser :
+## 4. Configurer les redirections Auth
+1. Dans Supabase, ouvre **Authentication → URL Configuration**.
+2. Renseigne comme **Site URL** : `https://mathieugrvr.github.io/tse-student-hub/`.
+3. Ajoute cette même adresse dans les **Redirect URLs** autorisées.
+4. Dans **Authentication → Providers → Email**, vérifie que l'inscription par e-mail est activée. Garde la confirmation d'adresse e-mail activée pour les vrais utilisateurs.
+
+La configuration d'URL est importante pour les liens de confirmation : consulte la [documentation officielle des redirections Supabase](https://supabase.com/docs/guides/auth/redirect-urls).
+
+## 5. Intégration dans Campus
+Le fichier `supabase-config.js` contient l'URL et la clé publishable du projet. La clé publishable est destinée au navigateur ; ne la confonds jamais avec une clé `service_role` ou une clé secrète. Les règles RLS doivent rester activées.
+
+## 6. Fonctionnalités branchées
+Le code de l'application utilise désormais :
 - l'inscription et la connexion par e-mail ;
 - les cours, tâches, séances et notes sauvegardés dans le cloud ;
 - des règles Row Level Security (RLS) pour que chaque compte ne puisse lire et modifier que ses propres données.
