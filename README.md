@@ -12,7 +12,8 @@ Campus est un projet indépendant et open source qui réunit progressivement l'o
 - Organisation des cours
 - Emploi du temps hebdomadaire
 - Calcul et suivi des notes
-- Export et import des données locales
+- Export et import des données locales avec validation du fichier
+- Espace de démonstration avec données fictives explicitement signalées
 - Application installable (PWA) et premier mode hors ligne pour l'interface
 
 ## Architecture en cours
@@ -23,11 +24,14 @@ Campus est un projet indépendant et open source qui réunit progressivement l'o
 
 Le schéma de base de données et les instructions de configuration sont disponibles dans [supabase/schema.sql](supabase/schema.sql) et [SUPABASE_SETUP.md](SUPABASE_SETUP.md). La feuille de route est dans [ROADMAP.md](ROADMAP.md) ; les règles de contribution sont dans [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Essayer la démonstration
+Sur le tableau de bord, clique sur **Voir une démo** pour charger un jeu de données entièrement fictif. La bannière « Mode démonstration » reste visible tant que ces données sont actives. Quitte la démo pour effacer ce jeu de données. N'utilise pas ces exemples comme des témoignages ou des statistiques d'utilisation réelles.
+
 ## Lancer en local
-Ouvre `index.html` dans un navigateur moderne.
+Ouvre `index.html` dans un navigateur moderne, ou utilise GitHub Pages pour la version publiée.
 
 ## Sécurité et confidentialité
-La version actuelle stocke les données dans le navigateur utilisé. Elle ne propose pas encore de comptes ni de synchronisation cloud. Le mode hors ligne met en cache uniquement les ressources publiques de l'interface, pas les données personnelles. N'y saisis pas de données sensibles. La future version connectée appliquera des politiques RLS afin d'isoler les données de chaque compte.
+La version actuelle stocke les données dans le navigateur utilisé. L'import de sauvegarde vérifie la structure et les valeurs avant de remplacer les données. Elle ne propose pas encore de comptes ni de synchronisation cloud. Le mode hors ligne met en cache uniquement les ressources publiques de l'interface, pas les données personnelles. N'y saisis pas de données sensibles. La future version connectée appliquera des politiques RLS afin d'isoler les données de chaque compte.
 
 ## Contribuer
 Les retours, idées et signalements de bugs sont les bienvenus via les GitHub Issues. Merci de ne pas publier d'informations personnelles ou de données d'étudiants dans les issues.
