@@ -48,6 +48,14 @@
     const [remoteCourses, remoteTasks, remoteEvents, remoteGrades] = await Promise.all([
       rows("courses"), rows("tasks"), rows("schedule_sessions"), rows("grades")
     ]);
+    const hasRemote = remoteCourses.length + remoteTasks.length + remoteEvents.length + remoteGrades.length > 0;
+    const hasLocal = courses.length + tasks.length + events.length + grades.length > 0;
+    if (!hasRemote && hasLocal) {
+      loaded = true;
+      status("Import de tes données locales…");
+      await pushCloud();
+      return;
+    }
     courses = remoteCourses.map(x => ({ id:x.id, name:x.name, info:x.code || "" }));
     tasks = remoteTasks.map(x => ({
       id:x.id, title:x.title,
@@ -140,8 +148,15 @@
       hideAccount();
     } else {
       loaded = false;
+      if (window.__campusHadUser) {
+        tasks = []; events = []; courses = []; grades = [];
+        ["campus_tasks","campus_events","campus_courses","campus_grades","campus_demo"].forEach(k => localStorage.removeItem(k));
+        if (typeof render === "function") render();
+      }
+      window.__campusHadUser = false;
       status("Mode local");
     }
+    if (currentUser) window.__campusHadUser = true;
   });
   client.auth.getSession().then(({data}) => {
     currentUser = data.session?.user || null;
