@@ -167,8 +167,10 @@
         if (run === authRun) hideAccount();
       } catch (error) {
         console.error("Campus initial cloud load:", error);
-        status("Erreur de chargement", "#ff9ec5");
-        message("Erreur Supabase : " + (error?.message || String(error)) + (error?.code ? " (code " + error.code + ")" : "") + ". Vérifie que le SQL de supabase/schema.sql a bien été exécuté dans le bon projet.");
+        const detail = (error?.message || String(error)) + (error?.code ? " [" + error.code + "]" : "");
+        status("Erreur : " + detail, "#ff9ec5");
+        showAccount();
+        message("Échec du chargement Supabase : " + detail + ". Vérifie les tables courses, tasks, schedule_sessions et grades dans le projet connecté.");
       }
     }, 0);
   });
